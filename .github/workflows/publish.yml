@@ -1,4 +1,4 @@
-name: Publish Python 🐍
+name: Publish Python package
 
 on:
   push:
@@ -10,14 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: "3.x"
+
       - name: Install build tools
-        run: pip install build twine
+        run: pip install --upgrade build twine
+
       - name: Build package
         run: python -m build
+
       - name: Publish to PyPI
         env:
           TWINE_USERNAME: __token__
